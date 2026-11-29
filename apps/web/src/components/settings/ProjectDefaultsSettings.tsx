@@ -634,6 +634,7 @@ export function WorktreeSubmodulesRow() {
 }
 
 export function WorktreeBaseBranchRow() {
+  const gt = useGT();
   const { scope, targets } = useSettingsScope();
   const settings = useScopedSettings();
   const updateSettings = useUpdateScopedSettings();
@@ -646,16 +647,18 @@ export function WorktreeBaseBranchRow() {
       serverScoped
       settingKeys={["defaultWorktreeBaseBranch"]}
       mixed={mixedBaseBranch}
-      title="Worktree base branch"
+      title={gt("Worktree base branch")}
       description={
         isProjectScope
-          ? "Branch new worktrees in this project start from. Leave empty for the repository default."
-          : "Branch new worktrees start from. Leave empty for the repository default."
+          ? gt(
+              "Branch new worktrees in this project start from. Leave empty for the repository default.",
+            )
+          : gt("Branch new worktrees start from. Leave empty for the repository default.")
       }
       resetAction={
         !isProjectScope && settings.defaultWorktreeBaseBranch !== "" ? (
           <SettingResetButton
-            ariaLabel="Reset worktree base branch to default"
+            ariaLabel={gt("Reset worktree base branch to default")}
             onClick={() => updateSettings({ defaultWorktreeBaseBranch: "" })}
           />
         ) : null
@@ -663,13 +666,13 @@ export function WorktreeBaseBranchRow() {
       control={
         <Input
           key={`${targets.map((t) => `${t.environmentId}:${t.projectId}`).join(",")}:${mixedBaseBranch}:${settings.defaultWorktreeBaseBranch}`}
-          aria-label="Worktree base branch"
+          aria-label={gt("Worktree base branch")}
           autoCapitalize="none"
           spellCheck={false}
           onChange={() => {
             baseBranchEdited.current = true;
           }}
-          placeholder={mixedBaseBranch ? "Mixed" : "Repository default"}
+          placeholder={mixedBaseBranch ? gt("Mixed") : gt("Repository default")}
           defaultValue={mixedBaseBranch ? "" : settings.defaultWorktreeBaseBranch}
           onBlur={(event) => {
             const value = event.target.value.trim();

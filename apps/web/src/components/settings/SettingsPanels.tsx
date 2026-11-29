@@ -967,12 +967,14 @@ export function GeneralSettingsPanel() {
         />
         <SettingsRow
           {...setting("thread-order")}
-          description="Order of threads in the sidebar. Automatic moves a thread up when it is created, reopened, or comes back from Working. Last user message moves it up each time you send one."
+          description={gt(
+            "Order of threads in the sidebar. Automatic moves a thread up when it is created, reopened, or comes back from Working. Last user message moves it up each time you send one.",
+          )}
           resetAction={
             settings.sidebarActiveThreadOrder !==
             DEFAULT_UNIFIED_SETTINGS.sidebarActiveThreadOrder ? (
               <SettingResetButton
-                ariaLabel="Reset thread order to default"
+                ariaLabel={gt("Reset thread order to default")}
                 onClick={() =>
                   updateSettings({
                     sidebarActiveThreadOrder: DEFAULT_UNIFIED_SETTINGS.sidebarActiveThreadOrder,
@@ -990,7 +992,7 @@ export function GeneralSettingsPanel() {
                 }
               }}
             >
-              <SelectTrigger size="sm" className="w-full sm:w-44" aria-label="Thread order">
+              <SelectTrigger size="sm" className="w-full sm:w-44" aria-label={gt("Thread order")}>
                 <SelectValue>
                   {SIDEBAR_ACTIVE_THREAD_ORDER_LABELS[settings.sidebarActiveThreadOrder]}
                 </SelectValue>
