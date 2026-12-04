@@ -286,17 +286,17 @@ jobs:
           files=(release/*.dmg release/*.zip release/*.blockmap release/nightly-mac.yml release/t3-*.tar.gz release/SHA256SUMS release/SHA256SUMS.txt)
           (( ${#files[@]} >= 5 ))
           cat > "$RUNNER_TEMP/release-notes.md" <<'NOTES'
-          Personal build of T3 Code from upstream main.
+          > [!CAUTION]
+          > **This fork is discontinued. This is its final release.** Upstream T3 Code now includes the RTL fixes. Move back to the official T3 Code Nightly: https://github.com/pingdotgg/t3code/releases
 
-          macOS Apple Silicon DMG, signed and notarized under shaden alawaji (XF983AFG67), bundle ID dev.snaya.t3code. Includes the bundled server.
+          The app shows a red banner with a "Copy agent instructions" button. In short:
 
-          CLI archives for remote servers: Linux x64 (`t3-<version>-linux-x64.tar.gz`) and macOS Apple Silicon (`t3-<version>-darwin-arm64.tar.gz`). Servers already on this fork update from the app's update button or with `t3 update`. To move a server from upstream onto this fork once, run on it:
-
-          ```
-          T3CODE_RELEASE_BASE_URL=https://github.com/newer97/t3code/releases/download t3 update --version <this version>
-          ```
-
-          T3 Code (Nightly) RTL checks this fork for updates on the Nightly track. Native T3 Connect passkeys require upstream domain authorization for this Apple team; passkey code is unchanged.
+          1. Servers: point each one back at upstream once, then it follows upstream nightly on its own:
+             ```
+             T3CODE_RELEASE_BASE_URL=https://github.com/pingdotgg/t3code/releases/download t3 update <newest upstream nightly version> --channel nightly --yes
+             ```
+          2. macOS: delete "T3 Code (Nightly) RTL.app" and install "T3 Code (Nightly)" from the upstream nightly release. Your data in `~/.t3` is kept.
+          3. Remove any scheduled tasks or jobs that sync or build this fork.
 
           Original RTL work by @ShlomiPorush; upstream rebuild by @haithamassoli.
           NOTES
